@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiksha Saathi</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 30px auto; padding: 0 10px; }
+    #box { border: 1px solid #ccc; height: 380px; overflow-y: auto; padding: 10px; border-radius: 8px; }
+    .me { text-align: right; color: #1a56db; margin-bottom: 8px; }
+    .bot { color: #222; margin-bottom: 8px; }
+    small { color: gray; }
+    input { width: 75%; padding: 8px; }
+    button { padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <h2>Shiksha Saathi</h2>
+  <div id="box"></div>
+  <input id="q" placeholder="Type your question...">
+  <button onclick="send()">Send</button>
+
+  <script>
+    const box = document.getElementById("box");
+    const input = document.getElementById("q");
+    input.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+
+    function esc(s) { return String(s).replace(/</g, "&lt;"); }
+    function add(cls, html) {
+      box.innerHTML += `<div class="${cls}">${html}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function send() {
+      const q = input.value.trim();
+      if (!q) return;
+      add("me", esc(q));
+      input.value = "";
+      try {
+        const r = await fetch("http://localhost:8000/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q })
+        });
+        const d = await r.json();
+        const src = (d.sources && d.sources.length) ? `<br><small>Source: ${esc(d.sources[0])}</small>` : "";
+        add("bot", esc(d.answer) + src);
+      } catch (e) {
+        add("bot", "Server connect aagala. Backend run aagudhaa?");
+      }
+    }
+  </script>
+</body>
+</html>
