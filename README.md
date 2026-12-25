@@ -37,3 +37,12 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 Create `backend/.env`:
+
+## Evaluation
+20 test questions (English, Tanglish, Hinglish, Hindi, Tamil).
+| Metric | Result |
+|---|---|
+| Answer accuracy | 94% (17/18) |
+| Correct handoff on out-of-scope questions | 100% (2/2) |
+| Language detection | 95% (19/20) |
+| Average latency | 3.0 s |
