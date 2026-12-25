@@ -32,7 +32,7 @@ Students ask questions in English, Hindi, Tamil, Telugu, Malayalam, or code-mixe
 ```bash
 git clone https://github.com/Rajpriyaveeramani/shiksha-saathi.git
 cd shiksha-saathi/backend
-python -m venv venv
+python -m venv 
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
